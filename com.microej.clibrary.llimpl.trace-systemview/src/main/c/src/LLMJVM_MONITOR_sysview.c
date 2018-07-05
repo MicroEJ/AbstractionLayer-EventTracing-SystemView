@@ -11,7 +11,6 @@
 #include <MJVM_MONITOR.h>
 #include <trace.h>
 #include <SEGGER_SYSVIEW.h>
-#include "time_hardware_timer.h"
 #include <stdio.h>
 #include <string.h>
 #include "LLMJVM_MONITOR_sysview.h"
