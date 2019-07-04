@@ -1,8 +1,8 @@
 /*
  * C
  *
- * Copyright 2018 IS2T. All rights reserved.
- * IS2T PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
+ * Copyright 2018-2019 MicroEJ Corp. All rights reserved.
+ * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 #ifndef LLTRACE_SYSVIEW_CONFIG_H
 #define LLTRACE_SYSVIEW_CONFIG_H
@@ -44,7 +44,7 @@
 /*
  * Define the offset for MicroEJ trace events. This offset must not overlap with RTOS specific events if any.
  */
-#define MICROEJ_TRACE_API_ID_OFFSET     (32u+128u)
+#define MICROEJ_TRACE_API_ID_OFFSET     (500u)
 
 /*
  * Define the maximum number of SYSVIEW modules for MicroEJ events.

@@ -1,8 +1,8 @@
 /*
  * C
  *
- * Copyright 2017-2018 IS2T. All rights reserved.
- * IS2T PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
+ * Copyright 2017-2019 MicroEJ Corp. All rights reserved.
+ * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
 /* Includes ------------------------------------------------------------------*/
@@ -28,8 +28,8 @@
 #define THREAD_GC_PRIORITY (11)
 
 
-#define apiID_ALLOCATE				            (1u)
-#define apiID_EXCEPTION                         (2u)
+#define apiID_ALLOCATE				            (0u)
+#define apiID_EXCEPTION                         (1u)
 
 
 

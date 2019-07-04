@@ -1,8 +1,8 @@
 /*
  * C
  *
- * Copyright 2017-2018 IS2T. All rights reserved.
- * IS2T PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
+ * Copyright 2017-2019 MicroEJ Corp. All rights reserved.
+ * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
  */
 
 /* Includes ------------------------------------------------------------------*/
@@ -66,7 +66,7 @@ int32_t LLTRACE_IMPL_declare_event_group(const char* group_name, int32_t nb_even
 
 		// Initialize the module description: "M="+group_name
 		strcpy(module_description, MICROEJ_TRACE_MODULE_DESCRIPTION_PREFIX);
-		strncpy(&module_description[sizeof(MICROEJ_TRACE_MODULE_DESCRIPTION_PREFIX)], group_name, MICROEJ_TRACE_MAX_MODULE_DESCRIPTION_LENGTH-sizeof(MICROEJ_TRACE_MODULE_DESCRIPTION_PREFIX));
+		strncpy(&module_description[sizeof(MICROEJ_TRACE_MODULE_DESCRIPTION_PREFIX)-1], group_name, MICROEJ_TRACE_MAX_MODULE_DESCRIPTION_LENGTH-sizeof(MICROEJ_TRACE_MODULE_DESCRIPTION_PREFIX-1));
 		module_description[MICROEJ_TRACE_MAX_MODULE_DESCRIPTION_LENGTH-1] = '\0';
 		module->sModule = module_description;
 
