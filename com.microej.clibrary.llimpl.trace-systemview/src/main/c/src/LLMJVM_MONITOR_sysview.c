@@ -1,8 +1,9 @@
 /*
  * C
  *
- * Copyright 2017-2019 MicroEJ Corp. All rights reserved.
- * MicroEJ Corp. PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
+ * Copyright 2017-2020 MicroEJ Corp. All rights reserved.
+ * This library is provided in source code for use, modification and test, subject to license terms.
+ * Any modification of the source code will break MicroEJ Corp. warranties on the whole library.
  */
 
 /* Includes ------------------------------------------------------------------*/
@@ -55,6 +56,7 @@ static void LLMJVM_MONITOR_SYSTEMVIEW_send_thread_info(int32_t thread_id) {
 			thread_info.max_stack_usage = 0;
 		}
 		sysview_thread_info.StackSize = thread_info.max_stack_usage;
+		sysview_thread_info.IsMicroEJThread = 1;
 		SEGGER_SYSVIEW_SendTaskInfo(&sysview_thread_info);
 	}
 }
@@ -68,6 +70,7 @@ static void LLMJVM_MONITOR_SYSTEMVIEW_send_gc_thread_info() {
 	taskInfo.Prio = THREAD_GC_PRIORITY;
 	taskInfo.StackBase = (U32)0;
 	taskInfo.StackSize = 0;
+	taskInfo.IsMicroEJThread = 1;
 	SEGGER_SYSVIEW_SendTaskInfo(&taskInfo);
 }
 
