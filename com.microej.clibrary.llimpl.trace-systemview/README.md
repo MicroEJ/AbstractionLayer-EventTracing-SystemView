@@ -1,10 +1,3 @@
-<!--
-	Markdown
-	
-	Copyright 2017 IS2T. All rights reserved.
-	Modification and distribution is permitted under certain conditions.
-	IS2T PROPRIETARY/CONFIDENTIAL. Use is subject to license terms.
--->
 # Overview
 This component contains the LLTRACE implementation for Segger SystemVieww.
 
@@ -23,3 +16,8 @@ N/A
 
 # Restrictions
 None.
+
+---
+
+_Copyright 2017-2022 MicroEJ Corp. All rights reserved._  
+_Use of this source code is governed by a BSD-style license that can be found with this software._  
