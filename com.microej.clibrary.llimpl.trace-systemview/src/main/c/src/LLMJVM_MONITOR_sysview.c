@@ -1,7 +1,7 @@
 /*
  * C
  *
- * Copyright 2017-2022 MicroEJ Corp. All rights reserved.
+ * Copyright 2017-2023 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
  */
 
@@ -17,7 +17,7 @@
 
 #include <LLMJVM_MONITOR_impl.h>
 #include <MJVM_MONITOR.h>
-#include <trace.h>
+#include <LLTRACE.h>
 #include <SEGGER_SYSVIEW.h>
 #include <stdio.h>
 #include <string.h>
@@ -99,7 +99,7 @@ void LLMJVM_MONITOR_SYSTEMVIEW_send_task_list(void) {
 
 void LLMJVM_MONITOR_IMPL_initialize(bool auto_start) {
 	if(auto_start == true){
-		TRACE_start();
+		LLTRACE_start();
 	}
 	SEGGER_SYSVIEW_OnTaskCreate(THREAD_GC_UID);
 	LLMJVM_MONITOR_SYSTEMVIEW_send_gc_thread_info();
