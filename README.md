@@ -23,7 +23,7 @@ See also the MicroEJ documentation for a description of the `LLTRACE` and `LLMJV
 - [LLTRACE: Trace](https://docs.microej.com/en/latest/VEEPortingGuide/appendix/llapi.html#lltrace-trace)
 - [LLMJVM_MONITOR: Core Engine Monitoring](https://docs.microej.com/en/latest/VEEPortingGuide/appendix/llapi.html#llmjvm-monitor-core-engine-monitoring)
 
-This implementation has a configuration file, [LLTRACE_sysview_configuration.h](src/main/c/inc/LLTRACE_sysview_configuration.h).
+This implementation has a configuration file, [LLTRACE_sysview_configuration.h](inc/LLTRACE_sysview_configuration.h).
 
 
 # Usage
@@ -52,13 +52,15 @@ Here is a non exhaustive list of tested environments:
 # MISRA Compliance
 
 This implementation is MISRA-compliant (MISRA C:2012) with some noted exception.
-It has been verified with Cppcheck v2.13. Here is the list of deviations from MISRA standard:
+It has been verified with Cppcheck v2.19. Here is the list of deviations from MISRA standard:
 
 | Deviation  | Category | Justification                                                                |
 |:----------:|:--------:|:-----------------------------------------------------------------------------|
 |  Rule 8.4  | Required | A compatible declaration is defined in headers provided by the VEE Port.     |
 |  Rule 8.7  | Advisory | API function, external linkage mandatory.                                    |
 |  Rule 8.9  | Advisory | Define here for code readability even if it called once in this file.        |
+|  Rule 11.4 | Advisory | The LLTRACE LLAPI identifies an event group with an `int32_t`, which holds the address of its SystemView module. |
+|  Rule 11.6 | Required | The addresses that the Core Engine gives as `void *` are recorded as 32-bit SystemView event values. |
 |  Rule 17.7 | Required | The use of returned values of debug traces is not necessary                  |
 |  Rule 21.6 | Required | The Standard Library input/output is only used for debug purpose by default. |
 
@@ -77,5 +79,5 @@ N/A
 None.
 
 ---
-_Copyright 2017-2025 MicroEJ Corp. All rights reserved._
+_Copyright 2017-2026 MicroEJ Corp. All rights reserved._
 _Use of this source code is governed by a BSD-style license that can be found with this software._

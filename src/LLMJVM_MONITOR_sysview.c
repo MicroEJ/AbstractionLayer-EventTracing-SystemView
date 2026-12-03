@@ -1,15 +1,17 @@
 /*
  * C
  *
- * Copyright 2017-2025 MicroEJ Corp. All rights reserved.
+ * Copyright 2017-2026 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
+ *
+ * Build: 7E4D1F7C
  */
 
 /**
  * @file
  * @brief MicroEJ Trace library low level API
  * @author MicroEJ Developer Team
- * @version 3.2.0
+ * @version 3.3.0
  */
 
 // -----------------------------------------------------------------------------
@@ -282,8 +284,9 @@ void LLMJVM_MONITOR_IMPL_on_allocate(void *type, int32_t size, void *method, voi
 	LLMJVM_MONITOR_UNUSED(instruction_address);
 	LLMJVM_MONITOR_UNUSED(immortal);
 	if (MICROEJ_TRACE_ENABLE_ALLOCATIONS) {
+		int32_t used_memory = total_memory - free_memory;
 		LLTRACE_record_event_u32x3(microej_vee_event_group_id, apiID_ALLOCATE,
-		                           (U32)size, (U32)free_memory, (U32)(total_memory - free_memory));
+		                           (U32)size, (U32)free_memory, (U32)used_memory);
 	}
 }
 
@@ -299,6 +302,57 @@ void LLMJVM_MONITOR_IMPL_on_exception(void *exception_type, void *throw_method, 
 		                           (U32)catch_method,
 		                           (U32)catch_instruction_address);
 	}
+}
+
+// -----------------------------------------------------------------------------
+// Events without a SystemView representation
+//
+// The empty definitions below replace the default implementation of the Architecture, which prints each event on
+// the standard output.
+// -----------------------------------------------------------------------------
+
+// See the header file for the function documentation
+void LLMJVM_MONITOR_IMPL_on_gc_phase(int32_t current_thread_id, int32_t phase_id) {
+	LLMJVM_MONITOR_UNUSED(current_thread_id);
+	LLMJVM_MONITOR_UNUSED(phase_id);
+	// The GC is shown as a single task, between on_gc_start and on_gc_stop.
+}
+
+// See the header file for the function documentation
+void LLMJVM_MONITOR_IMPL_on_invoke_method(void *method) {
+	LLMJVM_MONITOR_UNUSED(method);
+	// No SystemView representation.
+}
+
+// See the header file for the function documentation
+void LLMJVM_MONITOR_IMPL_on_return_method(void *method) {
+	LLMJVM_MONITOR_UNUSED(method);
+	// No SystemView representation.
+}
+
+// See the header file for the function documentation
+void LLMJVM_MONITOR_IMPL_on_quota_reset(int32_t context_id, int32_t quota) {
+	LLMJVM_MONITOR_UNUSED(context_id);
+	LLMJVM_MONITOR_UNUSED(quota);
+	// No SystemView representation.
+}
+
+// See the header file for the function documentation
+void LLMJVM_MONITOR_IMPL_on_quota_reached(int32_t context_id) {
+	LLMJVM_MONITOR_UNUSED(context_id);
+	// No SystemView representation.
+}
+
+// See the header file for the function documentation
+void LLMJVM_MONITOR_IMPL_on_quantum_counters_reset(void) {
+	// No SystemView representation.
+}
+
+// See the header file for the function documentation
+void LLMJVM_MONITOR_IMPL_on_thread_added_to_context(int32_t thread_id, int32_t context_id) {
+	LLMJVM_MONITOR_UNUSED(thread_id);
+	LLMJVM_MONITOR_UNUSED(context_id);
+	// No SystemView representation.
 }
 
 // -----------------------------------------------------------------------------

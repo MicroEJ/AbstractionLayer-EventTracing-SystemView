@@ -1,15 +1,17 @@
 /*
  * C
  *
- * Copyright 2017-2025 MicroEJ Corp. All rights reserved.
+ * Copyright 2017-2026 MicroEJ Corp. All rights reserved.
  * Use of this source code is governed by a BSD-style license that can be found with this software.
+ *
+ * Build: 7E4D1F7C
  */
 
 /**
  * @file
  * @brief MicroEJ Trace library low level API
  * @author MicroEJ Developer Team
- * @version 3.2.0
+ * @version 3.3.0
  */
 
 // -----------------------------------------------------------------------------
@@ -114,47 +116,47 @@ int32_t LLTRACE_IMPL_declare_event_group(const char *group_name, int32_t nb_even
 // See the header file for the function documentation
 void LLTRACE_IMPL_record_event_void(int32_t group_id, int32_t event_id) {
 	const SEGGER_SYSVIEW_MODULE *module = (SEGGER_SYSVIEW_MODULE *)group_id;
-	SEGGER_SYSVIEW_RecordVoid(module->EventOffset + event_id);
+	SEGGER_SYSVIEW_RecordVoid(module->EventOffset + (U32)event_id);
 }
 
 // See the header file for the function documentation
 void LLTRACE_IMPL_record_event_u32(int32_t group_id, int32_t event_id, uint32_t value0) {
 	const SEGGER_SYSVIEW_MODULE *module = (SEGGER_SYSVIEW_MODULE *)group_id;
-	SEGGER_SYSVIEW_RecordU32(module->EventOffset + event_id, value0);
+	SEGGER_SYSVIEW_RecordU32(module->EventOffset + (U32)event_id, value0);
 }
 
 // See the header file for the function documentation
 void LLTRACE_IMPL_record_event_u32x2(int32_t group_id, int32_t event_id, uint32_t value1, uint32_t value2) {
 	const SEGGER_SYSVIEW_MODULE *module = (SEGGER_SYSVIEW_MODULE *)group_id;
-	SEGGER_SYSVIEW_RecordU32x2(module->EventOffset + event_id, value1, value2);
+	SEGGER_SYSVIEW_RecordU32x2(module->EventOffset + (U32)event_id, value1, value2);
 }
 
 // See the header file for the function documentation
 void LLTRACE_IMPL_record_event_u32x3(int32_t group_id, int32_t event_id, uint32_t value1, uint32_t value2,
                                      uint32_t value3) {
 	const SEGGER_SYSVIEW_MODULE *module = (SEGGER_SYSVIEW_MODULE *)group_id;
-	SEGGER_SYSVIEW_RecordU32x3(module->EventOffset + event_id, value1, value2, value3);
+	SEGGER_SYSVIEW_RecordU32x3(module->EventOffset + (U32)event_id, value1, value2, value3);
 }
 
 // See the header file for the function documentation
 void LLTRACE_IMPL_record_event_u32x4(int32_t group_id, int32_t event_id, uint32_t value1, uint32_t value2,
                                      uint32_t value3, uint32_t value4) {
 	const SEGGER_SYSVIEW_MODULE *module = (SEGGER_SYSVIEW_MODULE *)group_id;
-	SEGGER_SYSVIEW_RecordU32x4(module->EventOffset + event_id, value1, value2, value3, value4);
+	SEGGER_SYSVIEW_RecordU32x4(module->EventOffset + (U32)event_id, value1, value2, value3, value4);
 }
 
 // See the header file for the function documentation
 void LLTRACE_IMPL_record_event_u32x5(int32_t group_id, int32_t event_id, uint32_t value1, uint32_t value2,
                                      uint32_t value3, uint32_t value4, uint32_t value5) {
 	const SEGGER_SYSVIEW_MODULE *module = (SEGGER_SYSVIEW_MODULE *)group_id;
-	SEGGER_SYSVIEW_RecordU32x5(module->EventOffset + event_id, value1, value2, value3, value4, value5);
+	SEGGER_SYSVIEW_RecordU32x5(module->EventOffset + (U32)event_id, value1, value2, value3, value4, value5);
 }
 
 // See the header file for the function documentation
 void LLTRACE_IMPL_record_event_u32x6(int32_t group_id, int32_t event_id, uint32_t value1, uint32_t value2,
                                      uint32_t value3, uint32_t value4, uint32_t value5, uint32_t value6) {
 	const SEGGER_SYSVIEW_MODULE *module = (SEGGER_SYSVIEW_MODULE *)group_id;
-	SEGGER_SYSVIEW_RecordU32x6(module->EventOffset + event_id, value1, value2, value3, value4, value5, value6);
+	SEGGER_SYSVIEW_RecordU32x6(module->EventOffset + (U32)event_id, value1, value2, value3, value4, value5, value6);
 }
 
 // See the header file for the function documentation
@@ -162,7 +164,8 @@ void LLTRACE_IMPL_record_event_u32x7(int32_t group_id, int32_t event_id, uint32_
                                      uint32_t value3, uint32_t value4, uint32_t value5, uint32_t value6,
                                      uint32_t value7) {
 	const SEGGER_SYSVIEW_MODULE *module = (SEGGER_SYSVIEW_MODULE *)group_id;
-	SEGGER_SYSVIEW_RecordU32x7(module->EventOffset + event_id, value1, value2, value3, value4, value5, value6, value7);
+	SEGGER_SYSVIEW_RecordU32x7(module->EventOffset + (U32)event_id, value1, value2, value3, value4, value5, value6,
+	                           value7);
 }
 
 // See the header file for the function documentation
@@ -170,8 +173,8 @@ void LLTRACE_IMPL_record_event_u32x8(int32_t group_id, int32_t event_id, uint32_
                                      uint32_t value3, uint32_t value4, uint32_t value5, uint32_t value6,
                                      uint32_t value7, uint32_t value8) {
 	const SEGGER_SYSVIEW_MODULE *module = (SEGGER_SYSVIEW_MODULE *)group_id;
-	SEGGER_SYSVIEW_RecordU32x8(module->EventOffset + event_id, value1, value2, value3, value4, value5, value6, value7,
-	                           value8);
+	SEGGER_SYSVIEW_RecordU32x8(module->EventOffset + (U32)event_id, value1, value2, value3, value4, value5, value6,
+	                           value7, value8);
 }
 
 // See the header file for the function documentation
@@ -179,8 +182,8 @@ void LLTRACE_IMPL_record_event_u32x9(int32_t group_id, int32_t event_id, uint32_
                                      uint32_t value3, uint32_t value4, uint32_t value5, uint32_t value6,
                                      uint32_t value7, uint32_t value8, uint32_t value9) {
 	const SEGGER_SYSVIEW_MODULE *module = (SEGGER_SYSVIEW_MODULE *)group_id;
-	SEGGER_SYSVIEW_RecordU32x9(module->EventOffset + event_id, value1, value2, value3, value4, value5, value6, value7,
-	                           value8, value9);
+	SEGGER_SYSVIEW_RecordU32x9(module->EventOffset + (U32)event_id, value1, value2, value3, value4, value5, value6,
+	                           value7, value8, value9);
 }
 
 // See the header file for the function documentation
@@ -188,20 +191,20 @@ void LLTRACE_IMPL_record_event_u32x10(int32_t group_id, int32_t event_id, uint32
                                       uint32_t value3, uint32_t value4, uint32_t value5, uint32_t value6,
                                       uint32_t value7, uint32_t value8, uint32_t value9, uint32_t value10) {
 	const SEGGER_SYSVIEW_MODULE *module = (SEGGER_SYSVIEW_MODULE *)group_id;
-	SEGGER_SYSVIEW_RecordU32x10(module->EventOffset + event_id, value1, value2, value3, value4, value5, value6, value7,
-	                            value8, value9, value10);
+	SEGGER_SYSVIEW_RecordU32x10(module->EventOffset + (U32)event_id, value1, value2, value3, value4, value5, value6,
+	                            value7, value8, value9, value10);
 }
 
 // See the header file for the function documentation
 void LLTRACE_IMPL_record_event_end(int32_t group_id, int32_t event_id) {
 	const SEGGER_SYSVIEW_MODULE *module = (SEGGER_SYSVIEW_MODULE *)group_id;
-	SEGGER_SYSVIEW_RecordEndCall(module->EventOffset + event_id);
+	SEGGER_SYSVIEW_RecordEndCall(module->EventOffset + (U32)event_id);
 }
 
 // See the header file for the function documentation
 void LLTRACE_IMPL_record_event_end_u32(int32_t group_id, int32_t event_id, uint32_t value1) {
 	const SEGGER_SYSVIEW_MODULE *module = (SEGGER_SYSVIEW_MODULE *)group_id;
-	SEGGER_SYSVIEW_RecordEndCallU32(module->EventOffset + event_id, value1);
+	SEGGER_SYSVIEW_RecordEndCallU32(module->EventOffset + (U32)event_id, value1);
 }
 
 // -----------------------------------------------------------------------------
